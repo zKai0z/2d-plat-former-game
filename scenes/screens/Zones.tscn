@@ -1,0 +1,60 @@
+[gd_scene load_steps=6 format=3 uid="uid://bd0gmaff13e0x"]
+
+[ext_resource type="Script" uid="uid://d1sbfpkcngk62" path="res://scenes/screens/zones.gd" id="1_0vror"]
+[ext_resource type="Texture2D" uid="uid://b8awgwfnwypay" path="res://Background/Gray.png" id="2_4ohqx"]
+[ext_resource type="Texture2D" uid="uid://fskqihiet0p7" path="res://scenes/cooltext496409433095027.png" id="3_hmowq"]
+[ext_resource type="Texture2D" uid="uid://c0w5bqdbmwtmc" path="res://scenes/cooltext496409889366645.png" id="4_o1c8h"]
+[ext_resource type="Texture2D" uid="uid://c8y3h6knt30gk" path="res://Menu/Buttons/Back.png" id="5_o1c8h"]
+
+[node name="Zones" type="Node"]
+script = ExtResource("1_0vror")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_4ohqx")
+stretch_mode = 1
+
+[node name="Button" type="Button" parent="."]
+texture_filter = 1
+offset_left = 243.0
+offset_top = 80.0
+offset_right = 932.0
+offset_bottom = 204.0
+icon = ExtResource("3_hmowq")
+flat = true
+
+[node name="Button2" type="Button" parent="."]
+texture_filter = 1
+offset_left = 50.0
+offset_top = 332.0
+offset_right = 1133.0
+offset_bottom = 460.0
+icon = ExtResource("4_o1c8h")
+flat = true
+
+[node name="Back" type="Button" parent="."]
+texture_filter = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -51.5
+offset_top = -156.0
+offset_right = 51.5
+offset_bottom = -53.0
+grow_horizontal = 2
+grow_vertical = 0
+icon = ExtResource("5_o1c8h")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

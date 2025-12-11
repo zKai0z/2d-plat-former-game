@@ -1,0 +1,817 @@
+[gd_scene load_steps=25 format=3 uid="uid://saw25pkfyamy"]
+
+[ext_resource type="Texture2D" uid="uid://36i2u2f73i1e" path="res://Background/Brown.png" id="1_3anm8"]
+[ext_resource type="Texture2D" uid="uid://iyrfkhiui6vk" path="res://Terrain/Terrain (16x16).png" id="2_slo1j"]
+[ext_resource type="PackedScene" uid="uid://wiwofdvyaa87" path="res://scenes/player/main_character.tscn" id="3_b56v3"]
+[ext_resource type="PackedScene" uid="uid://coht7tejv15vg" path="res://scenes/items/fruits/melons.tscn" id="4_ffh0h"]
+[ext_resource type="PackedScene" uid="uid://d4ce381gmilb7" path="res://scenes/items/Checkpoints/End/finish.tscn" id="5_n14cy"]
+[ext_resource type="PackedScene" uid="uid://dqmn33dryof0y" path="res://scenes/Enemies/Mushroom/mushroom.tscn" id="6_0pleb"]
+[ext_resource type="Script" uid="uid://d28aycl8310ti" path="res://scenes/Traps/traps.gd" id="7_462bw"]
+[ext_resource type="PackedScene" uid="uid://cliy3a18or66d" path="res://scenes/Traps/spikes.tscn" id="8_pyrdc"]
+[ext_resource type="Script" uid="uid://qnfsvwb8w5yr" path="res://scripts/game_manager.gd" id="9_ibkl6"]
+[ext_resource type="Texture2D" uid="uid://cw8oli0fh048e" path="res://Menu/Icons/heart.png" id="10_xupo1"]
+[ext_resource type="Script" uid="uid://ckpikijkqqdwe" path="res://scenes/screens/pause.gd" id="11_6qpc6"]
+[ext_resource type="Script" uid="uid://bmbyb05bsxlka" path="res://scenes/screens/finishScreen.gd" id="12_baxb8"]
+[ext_resource type="Texture2D" uid="uid://dor5ukcjef55r" path="res://Menu/Buttons/Levels.png" id="13_laxtk"]
+[ext_resource type="Texture2D" uid="uid://bhg5mhc4b8t7s" path="res://Menu/Buttons/Leaderboard.png" id="14_yt734"]
+[ext_resource type="Texture2D" uid="uid://cnpto7d2h4txs" path="res://Menu/Buttons/Restart.png" id="15_8ivbc"]
+[ext_resource type="Texture2D" uid="uid://bggeysoojtvef" path="res://Menu/Buttons/Next.png" id="16_gnpbc"]
+[ext_resource type="Script" uid="uid://bnqljrdiil171" path="res://scenes/screens/game_over.gd" id="17_rm2so"]
+[ext_resource type="Texture2D" uid="uid://skf82vxt74gw" path="res://Menu/Buttons/left.png" id="18_w0dcc"]
+[ext_resource type="Texture2D" uid="uid://ddp1yr013o0l6" path="res://Menu/Buttons/Play.png" id="19_oqm0u"]
+[ext_resource type="Texture2D" uid="uid://de1056inpx1cl" path="res://Menu/Buttons/Up.png" id="20_4wynl"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
+texture = ExtResource("2_slo1j")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:0/0 = 0
+8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:0/0 = 0
+9:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:0/0 = 0
+10:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+15:0/0 = 0
+17:0/0 = 0
+18:0/0 = 0
+19:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+6:1/0 = 0
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:1/0 = 0
+8:1/0 = 0
+8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:1/0 = 0
+9:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 0, -8, 0, 5.5756207, 8, 5.755478)
+10:1/0 = 0
+10:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -8, -8, -8, -8, 5.755478, 0, 5.5756207)
+12:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+15:1/0 = 0
+17:1/0 = 0
+17:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -3.057598, -8, -2.6978807)
+18:1/0 = 0
+18:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -3.057598, -8, -2.5180216)
+19:1/0 = 0
+19:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -3.057598, -8, -2.877739)
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+6:2/0 = 0
+6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:2/0 = 0
+7:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:2/0 = 0
+8:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:2/0 = 0
+14:2/0 = 0
+15:2/0 = 0
+17:2/0 = 0
+17:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -2.877739, -8, -2.6978807)
+18:2/0 = 0
+18:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -2.877739, -8, -2.6978807)
+19:2/0 = 0
+19:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -2.877739, -8, -2.6978807)
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+6:4/0 = 0
+6:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:4/0 = 0
+7:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:4/0 = 0
+8:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:4/0 = 0
+10:4/0 = 0
+12:4/0 = 0
+13:4/0 = 0
+14:4/0 = 0
+15:4/0 = 0
+17:4/0 = 0
+18:4/0 = 0
+19:4/0 = 0
+20:4/0 = 0
+21:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+6:5/0 = 0
+6:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:5/0 = 0
+8:5/0 = 0
+8:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:5/0 = 0
+9:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(3.956892, -8, 8, -8, 8, 3.7770348, 3.5971737, 4.4964695)
+10:5/0 = 0
+10:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -1.978447, -8, -1.978447, 3.5971756, -8, 3.5971756)
+12:5/0 = 0
+13:5/0 = 0
+14:5/0 = 0
+15:5/0 = 0
+17:5/0 = 0
+18:5/0 = 0
+19:5/0 = 0
+20:5/0 = 0
+21:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+6:6/0 = 0
+6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:6/0 = 0
+7:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:6/0 = 0
+8:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:6/0 = 0
+14:6/0 = 0
+15:6/0 = 0
+17:6/0 = 0
+18:6/0 = 0
+19:6/0 = 0
+0:8/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+8:8/0 = 0
+9:8/0 = 0
+10:8/0 = 0
+12:8/0 = 0
+13:8/0 = 0
+14:8/0 = 0
+15:8/0 = 0
+17:8/0 = 0
+18:8/0 = 0
+19:8/0 = 0
+20:8/0 = 0
+0:9/0 = 0
+1:9/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+4:9/0 = 0
+6:9/0 = 0
+7:9/0 = 0
+8:9/0 = 0
+9:9/0 = 0
+10:9/0 = 0
+12:9/0 = 0
+13:9/0 = 0
+14:9/0 = 0
+15:9/0 = 0
+17:9/0 = 0
+18:9/0 = 0
+19:9/0 = 0
+20:9/0 = 0
+0:10/0 = 0
+1:10/0 = 0
+2:10/0 = 0
+6:10/0 = 0
+7:10/0 = 0
+8:10/0 = 0
+13:10/0 = 0
+14:10/0 = 0
+15:10/0 = 0
+18:10/0 = 0
+19:10/0 = 0
+20:10/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_7mycd"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_lquwl")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v6sju"]
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_wtsr7"]
+color = Color(1, 1, 1, 1)
+
+[node name="World" type="Node"]
+
+[node name="LevelObjects" type="Node" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="LevelObjects"]
+top_level = true
+z_index = -1
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1248.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_3anm8")
+expand_mode = 2
+stretch_mode = 1
+
+[node name="TileMap" type="TileMap" parent="LevelObjects"]
+texture_filter = 1
+position = Vector2(0, 2)
+scale = Vector2(3, 3)
+tile_set = SubResource("TileSet_7mycd")
+format = 2
+layer_0/tile_data = PackedInt32Array(851968, 458752, 4, 851969, 458752, 4, 851970, 458752, 4, 851971, 458752, 4, 851972, 458752, 4, 851973, 458752, 4, 851974, 458752, 4, 851975, 458752, 4, 851976, 458752, 4, 851977, 458752, 4, 851978, 458752, 4, 851979, 458752, 4, 851980, 458752, 4, 851981, 458752, 4, 851982, 458752, 4, 851983, 458752, 4, 851984, 458752, 4, 851985, 458752, 4, 851986, 458752, 4, 851987, 458752, 4, 917503, 393216, 4, 851967, 524288, 5, 786431, 524288, 5, 720895, 524288, 5, 655359, 524288, 5, 589823, 524288, 5, 524287, 524288, 5, 458751, 524288, 5, 393215, 524288, 5, 327679, 524288, 5, 262143, 524288, 5, 196607, 524288, 5, 131071, 524288, 5, 65535, 524288, 5, -1, 458752, 5, -65536, 458752, 5, -65535, 458752, 6, -65534, 458752, 6, -65533, 458752, 6, -65532, 458752, 6, -65531, 458752, 6, -65530, 458752, 6, -65529, 458752, 6, -65528, 458752, 6, -65527, 458752, 6, -65526, 458752, 6, -65525, 458752, 6, -65524, 458752, 6, -65523, 458752, 6, -65522, 458752, 6, -65521, 458752, 6, -65520, 458752, 6, -65519, 458752, 6, -65518, 458752, 6, -65517, 458752, 6, -65516, 458752, 6, -65515, 458752, 6, -65514, 458752, 6, -65513, 458752, 6, 851999, 458752, 4, 852009, 458752, 4, 852010, 458752, 4, 852011, 458752, 4, 852012, 458752, 4, 852014, 458752, 4, 852015, 458752, 4, 852017, 458752, 4, -65512, 458752, 6, -65511, 458752, 6, -65510, 458752, 6, -65509, 458752, 6, -65508, 458752, 6, -65507, 458752, 6, -65506, 458752, 6, -65505, 458752, 6, -65504, 458752, 6, -65503, 458752, 6, -65502, 458752, 6, -65501, 458752, 6, -65500, 458752, 6, -65499, 458752, 6, -65498, 458752, 6, -65497, 458752, 6, -65496, 458752, 6, -65495, 458752, 6, -65494, 458752, 6, -65493, 458752, 6, -65492, 458752, 6, -65491, 458752, 6, -65490, 458752, 6, -65489, 458752, 6, -65488, 458752, 6, -65487, 458752, 6, 50, 393216, 5, 65586, 393216, 5, 131122, 393216, 5, 196658, 393216, 5, 262194, 393216, 5, 327730, 393216, 5, 393266, 393216, 5, 458802, 393216, 5, 524338, 393216, 5, 589874, 393216, 5, 655410, 393216, 5, 852018, 524288, 4, -65486, 458752, 5, 983039, 458752, 5, 917504, 458752, 5, 917505, 458752, 5, 917506, 458752, 5, 917507, 589824, 4, 917508, 655360, 4, 917509, 458752, 5, 917510, 458752, 5, 917511, 458752, 5, 917512, 458752, 5, 917513, 458752, 5, 917514, 458752, 5, 917515, 458752, 5, 917516, 589824, 4, 917517, 655360, 4, 917518, 458752, 5, 917519, 458752, 5, 917520, 458752, 5, 917521, 458752, 5, 917522, 458752, 5, 917523, 458752, 5, 917524, 458752, 5, 917525, 458752, 5, 917526, 458752, 5, 917527, 458752, 5, 917528, 458752, 5, 917529, 458752, 5, 917530, 458752, 5, 917531, 458752, 5, 917532, 458752, 5, 917533, 458752, 5, 917534, 458752, 5, 917535, 458752, 5, 917536, 458752, 5, 917537, 458752, 5, 917538, 458752, 5, 917539, 458752, 5, 917540, 458752, 5, 917541, 458752, 5, 917542, 589824, 4, 917543, 655360, 4, 917544, 458752, 5, 917545, 458752, 5, 917546, 458752, 5, 917547, 458752, 5, 917548, 458752, 5, 917549, 458752, 5, 917550, 458752, 5, 917551, 589824, 4, 917552, 655360, 4, 917553, 458752, 5, 917554, 458752, 5, 1048575, 589824, 4, 983040, 655360, 4, 983041, 458752, 5, 983042, 458752, 5, 983043, 589824, 5, 983044, 655360, 5, 983045, 458752, 5, 983046, 458752, 5, 983047, 458752, 5, 983048, 589824, 4, 983049, 655360, 4, 983050, 458752, 5, 983051, 458752, 5, 983052, 589824, 5, 983053, 655360, 5, 983054, 458752, 5, 983055, 589824, 4, 983056, 655360, 4, 983057, 458752, 5, 983058, 458752, 5, 983059, 458752, 5, 983060, 589824, 4, 983061, 655360, 4, 983062, 458752, 5, 983063, 458752, 5, 983064, 589824, 4, 983065, 655360, 4, 983066, 458752, 5, 983067, 458752, 5, 983068, 458752, 5, 983069, 458752, 5, 983070, 589824, 4, 983071, 655360, 4, 983072, 458752, 5, 983073, 458752, 5, 983074, 458752, 5, 983075, 458752, 5, 983076, 589824, 4, 983077, 655360, 4, 983078, 589824, 5, 983079, 655360, 5, 983080, 458752, 5, 983081, 589824, 4, 983082, 655360, 4, 983083, 458752, 5, 983084, 458752, 5, 983085, 458752, 5, 983086, 458752, 5, 983087, 589824, 5, 983088, 655360, 5, 983089, 458752, 5, 983090, 458752, 5, 1114111, 589824, 5, 1048576, 655360, 5, 1048577, 458752, 5, 1048578, 458752, 5, 1048579, 458752, 5, 1048580, 458752, 5, 1048581, 458752, 5, 1048582, 458752, 5, 1048583, 458752, 5, 1048584, 589824, 5, 1048585, 655360, 5, 1048586, 458752, 5, 1048587, 458752, 5, 1048588, 458752, 5, 1048589, 458752, 5, 1048590, 458752, 5, 1048591, 589824, 5, 1048592, 655360, 5, 1048593, 458752, 5, 1048594, 458752, 5, 1048595, 458752, 5, 1048596, 589824, 5, 1048597, 655360, 5, 1048598, 458752, 5, 1048599, 458752, 5, 1048600, 589824, 5, 1048601, 655360, 5, 1048602, 458752, 5, 1048603, 458752, 5, 1048604, 458752, 5, 1048605, 458752, 5, 1048606, 589824, 5, 1048607, 655360, 5, 1048608, 458752, 5, 1048609, 458752, 5, 1048610, 589824, 4, 1048611, 655360, 4, 1048612, 589824, 5, 1048613, 655360, 5, 1048614, 458752, 5, 1048615, 458752, 5, 1048616, 458752, 5, 1048617, 589824, 5, 1048618, 655360, 5, 1048619, 458752, 5, 1048620, 458752, 5, 1048621, 458752, 5, 1048622, 458752, 5, 1048623, 458752, 5, 1048625, 458752, 5, 1048626, 458752, 5, 851988, 458752, 4, 851989, 458752, 4, 851990, 458752, 4, 851991, 458752, 4, 851992, 458752, 4, 851993, 458752, 4, 851994, 458752, 4, 851995, 458752, 4, 851996, 458752, 4, 851997, 458752, 4, 851998, 458752, 4, 1048624, 458752, 5, 720946, 393216, 5, 786482, 393216, 5, 852016, 458752, 4, 852013, 458752, 4, 852008, 458752, 4, 852007, 458752, 4, 852006, 458752, 4, 852005, 458752, 4, 852004, 458752, 4, 852003, 458752, 4, 852002, 458752, 4, 852001, 458752, 4, 852000, 458752, 4, 196608, 393216, 4, 196609, 458752, 4, 196610, 524288, 4, 589833, 393216, 4, 589834, 458752, 4, 589835, 524288, 4, 589827, 458752, 4, 589828, 458752, 4, 589829, 524288, 4, 393232, 1114112, 2, 393233, 1179648, 2, 393234, 1245184, 2, 458773, 1114112, 2, 458774, 1179648, 2, 458775, 1245184, 2, 655369, 393216, 5, 655370, 458752, 5, 655371, 524288, 5, 720905, 393216, 5, 720906, 458752, 5, 720907, 524288, 5, 786441, 393216, 5, 786442, 458752, 5, 786443, 524288, 5, 655363, 393216, 5, 655364, 458752, 5, 655365, 524288, 5, 720899, 393216, 5, 720900, 458752, 5, 720901, 524288, 5, 786435, 393216, 5, 786436, 458752, 5, 786437, 524288, 5, 327680, 458752, 5, 327681, 524288, 5, 393216, 458752, 5, 393217, 524288, 5, 458752, 458752, 5, 458753, 524288, 5, 524288, 458752, 5, 524289, 589824, 5, 589824, 458752, 5, 589825, 458752, 5, 589826, 589824, 5, 655360, 458752, 5, 655361, 458752, 5, 655362, 524288, 5, 720896, 458752, 5, 720897, 458752, 5, 720898, 524288, 5, 786432, 458752, 5, 786433, 458752, 5, 786434, 524288, 5, 262144, 458752, 5, 262145, 458752, 5, 0, 65536, 1, 1, 65536, 1, 2, 65536, 1, 65538, 65536, 1, 131074, 65536, 1, 131073, 65536, 1, 131072, 65536, 1, 65536, 65536, 1, 65537, 65536, 1, 3, 65536, 1, 65539, 65536, 1, 4, 65536, 1, 262146, 524288, 6, 524290, 524288, 4, 131078, 393216, 5, 196614, 393216, 6, 6, 458752, 5, 65542, 458752, 5, 65541, 393216, 6, 5, 393216, 5, 196615, 458752, 6, 196616, 524288, 6, 131080, 458752, 5, 131081, 458752, 6, 131082, 524288, 6, 65547, 458752, 6, 65548, 458752, 6, 65549, 524288, 6, 13, 458752, 5, 14, 458752, 6, 15, 524288, 6, 131079, 458752, 5, 65543, 458752, 5, 65544, 458752, 5, 65545, 458752, 5, 65546, 458752, 5, 10, 458752, 5, 11, 458752, 5, 12, 458752, 5, 7, 458752, 5, 8, 458752, 5, 9, 458752, 5, 196629, 1245184, 805306370, 196630, 393216, 4, 196631, 458752, 4, 196632, 458752, 4, 262166, 393216, 6, 262167, 458752, 6, 262168, 458752, 6, 458777, 589824, 4, 524313, 589824, 5, 458778, 458752, 5, 524314, 655360, 5, 786470, 458752, 5, 786471, 589824, 5, 786472, 458752, 4, 786473, 655360, 5, 786474, 458752, 5, 786475, 458752, 5, 786476, 458752, 5, 786477, 458752, 5, 720941, 655360, 5, 720942, 458752, 5, 720943, 458752, 5, 720944, 458752, 5, 786480, 458752, 5, 786481, 458752, 5, 786479, 458752, 5, 655408, 655360, 5, 655409, 458752, 5, 720945, 458752, 5, 786478, 458752, 5, 655406, 458752, 5, 589870, 458752, 5, 589871, 589824, 4, 524335, 458752, 5, 524336, 458752, 5, 458800, 458752, 5, 393264, 458752, 5, 393265, 458752, 5, 458801, 589824, 4, 524337, 589824, 5, 589873, 458752, 5, 589872, 655360, 4, 655407, 589824, 5, 524334, 458752, 5, 458798, 589824, 5, 458799, 655360, 5, 393263, 655360, 4, 327727, 458752, 5, 262191, 458752, 5, 196656, 458752, 5, 131120, 458752, 5, 131121, 458752, 5, 196657, 458752, 5, 65584, 458752, 5, 65585, 458752, 5, 49, 458752, 5, 458797, 458752, 5, 393261, 458752, 5, 327725, 458752, 5, 262189, 458752, 4, 262190, 655360, 5, 196654, 655360, 4, 131119, 458752, 5, 196655, 458752, 5, 327726, 458752, 5, 393262, 589824, 4, 524333, 458752, 5, 589868, 458752, 5, 655404, 458752, 5, 655402, 458752, 5, 655403, 458752, 5, 589869, 458752, 5, 720940, 589824, 5, 655405, 458752, 5, 589867, 458752, 5, 720937, 655360, 4, 720936, 589824, 4, 720935, 589824, 4, 655399, 458752, 5, 655400, 458752, 5, 655401, 458752, 5, 720934, 458752, 5, 655398, 458752, 5, 589863, 458752, 5, 589864, 458752, 5, 524328, 458752, 5, 524329, 458752, 5, 524330, 458752, 5, 524331, 458752, 5, 524332, 458752, 5, 589866, 458752, 5, 589865, 458752, 5, 458795, 458752, 5, 393259, 458752, 5, 327723, 458752, 5, 262188, 589824, 5, 196652, 458752, 5, 196653, 589824, 4, 131118, 458752, 5, 65583, 458752, 5, 48, 458752, 5, 47, 458752, 5, 46, 458752, 5, 45, 458752, 5, 44, 458752, 5, 43, 458752, 5, 42, 458752, 5, 41, 458752, 5, 40, 458752, 5, 39, 458752, 5, 38, 458752, 5, 37, 458752, 5, 36, 458752, 5, 35, 458752, 5, 34, 458752, 5, 33, 458752, 5, 32, 458752, 5, 65568, 458752, 5, 65567, 458752, 5, 131103, 458752, 5, 31, 458752, 5, 65566, 458752, 5, 30, 458752, 5, 29, 458752, 5, 65565, 458752, 5, 131102, 458752, 5, 131104, 589824, 4, 196640, 589824, 5, 65569, 458752, 5, 65570, 458752, 5, 131106, 458752, 5, 131105, 655360, 4, 196641, 655360, 5, 196642, 458752, 5, 196643, 458752, 5, 196644, 458752, 5, 262180, 655360, 4, 262179, 589824, 4, 262178, 458752, 5, 327715, 589824, 5, 327716, 655360, 5, 65571, 458752, 5, 65572, 458752, 5, 65573, 458752, 5, 131109, 458752, 5, 131110, 458752, 5, 196646, 458752, 5, 196645, 458752, 5, 131107, 458752, 5, 131108, 458752, 5, 65574, 458752, 5, 65575, 458752, 5, 65576, 458752, 5, 131112, 458752, 5, 131111, 458752, 5, 65577, 458752, 5, 65578, 458752, 5, 65579, 458752, 5, 131115, 458752, 5, 131116, 458752, 5, 196651, 458752, 5, 196650, 458752, 5, 196649, 458752, 5, 262184, 458752, 5, 262183, 458752, 5, 262182, 458752, 5, 262181, 458752, 5, 131113, 458752, 5, 131114, 458752, 5, 65580, 458752, 5, 65581, 458752, 5, 65582, 458752, 5, 131117, 458752, 5, 262187, 458752, 5, 196648, 458752, 5, 196647, 458752, 5, 327717, 458752, 5, 393253, 458752, 5, 393254, 589824, 5, 458790, 458752, 5, 393255, 655360, 5, 327719, 655360, 4, 327720, 458752, 5, 327721, 458752, 5, 393257, 458752, 5, 458792, 458752, 5, 458791, 458752, 5, 458789, 458752, 5, 458788, 458752, 5, 393252, 458752, 5, 327718, 589824, 4, 262185, 458752, 5, 262186, 458752, 5, 327722, 458752, 5, 393258, 458752, 5, 458794, 458752, 5, 458793, 458752, 5, 524327, 458752, 5, 524326, 458752, 5, 589862, 458752, 5, 524325, 458752, 5, 393256, 458752, 5, 393260, 458752, 5, 327724, 458752, 5, 458796, 458752, 5, 131098, 524288, 5, 196634, 524288, 5, 262169, 458752, 5, 196633, 655360, 5, 131097, 393216, 5, 65561, 393216, 5, 24, 393216, 6, 65563, 524288, 6, 28, 524288, 6, 65562, 458752, 5, 26, 458752, 5, 27, 458752, 5, 25, 458752, 5, 458776, 458752, 5, 393240, 458752, 5, 327704, 458752, 5, 327705, 458752, 5, 393241, 458752, 5, 393242, 458752, 5, 327706, 458752, 5, 393243, 458752, 5, 458779, 458752, 5, 327707, 458752, 5, 262171, 655360, 5, 262170, 589824, 5, 458781, 1245184, 805306370, 458782, 1114112, 805306370, 720938, 458752, 5, 720939, 458752, 5, 262193, 589824, 4, 327729, 589824, 5, 262192, 458752, 5, 327728, 458752, 5, 196635, 458752, 5)
+
+[node name="CharacterBody2D" parent="LevelObjects" instance=ExtResource("3_b56v3")]
+position = Vector2(79, 123)
+
+[node name="Camera2D" type="Camera2D" parent="LevelObjects/CharacterBody2D"]
+physics_interpolation_mode = 1
+zoom = Vector2(1.1, 1.1)
+process_callback = 0
+limit_left = -50
+limit_top = -50
+limit_right = 2450
+limit_bottom = 815
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+
+[node name="Collectables" type="Node" parent="LevelObjects"]
+
+[node name="melons" parent="LevelObjects/Collectables" instance=ExtResource("4_ffh0h")]
+position = Vector2(213, 395)
+
+[node name="melons2" parent="LevelObjects/Collectables" instance=ExtResource("4_ffh0h")]
+position = Vector2(496, 388)
+
+[node name="melons3" parent="LevelObjects/Collectables" instance=ExtResource("4_ffh0h")]
+position = Vector2(852, 491)
+
+[node name="melons4" parent="LevelObjects/Collectables" instance=ExtResource("4_ffh0h")]
+position = Vector2(2042, 477)
+
+[node name="melons5" parent="LevelObjects/Collectables" instance=ExtResource("4_ffh0h")]
+position = Vector2(836, 230)
+
+[node name="melons6" parent="LevelObjects/Collectables" instance=ExtResource("4_ffh0h")]
+position = Vector2(1082, 288)
+
+[node name="melons7" parent="LevelObjects/Collectables" instance=ExtResource("4_ffh0h")]
+position = Vector2(1358, 466)
+
+[node name="melons13" parent="LevelObjects/Collectables" instance=ExtResource("4_ffh0h")]
+position = Vector2(1129, 483)
+
+[node name="melons8" parent="LevelObjects/Collectables" instance=ExtResource("4_ffh0h")]
+position = Vector2(1437, 325)
+
+[node name="melons9" parent="LevelObjects/Collectables" instance=ExtResource("4_ffh0h")]
+position = Vector2(1607, 465)
+
+[node name="melons10" parent="LevelObjects/Collectables" instance=ExtResource("4_ffh0h")]
+position = Vector2(1588, 98)
+
+[node name="melons11" parent="LevelObjects/Collectables" instance=ExtResource("4_ffh0h")]
+position = Vector2(1874, 237)
+
+[node name="melons12" parent="LevelObjects/Collectables" instance=ExtResource("4_ffh0h")]
+position = Vector2(2185, 153)
+
+[node name="Objectives" type="Node" parent="LevelObjects"]
+
+[node name="Finish" parent="LevelObjects/Objectives" instance=ExtResource("5_n14cy")]
+position = Vector2(1134, 100)
+
+[node name="Enemies" type="Node" parent="LevelObjects"]
+
+[node name="Mushroom" parent="LevelObjects/Enemies" instance=ExtResource("6_0pleb")]
+position = Vector2(1017, 581)
+
+[node name="Mushroom2" parent="LevelObjects/Enemies" instance=ExtResource("6_0pleb")]
+position = Vector2(1254, 577)
+
+[node name="Mushroom3" parent="LevelObjects/Enemies" instance=ExtResource("6_0pleb")]
+position = Vector2(1459, 578)
+
+[node name="Mushroom5" parent="LevelObjects/Enemies" instance=ExtResource("6_0pleb")]
+position = Vector2(1723, 583)
+
+[node name="Mushroom4" parent="LevelObjects/Enemies" instance=ExtResource("6_0pleb")]
+position = Vector2(779, 583)
+
+[node name="Traps" type="Node" parent="LevelObjects"]
+script = ExtResource("7_462bw")
+
+[node name="Spikes" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(1315, 622)
+
+[node name="Spikes3" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(1339, 621)
+
+[node name="Spikes14" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(1386, 622)
+
+[node name="Spikes15" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(1518, 618)
+
+[node name="Spikes16" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(1609, 620)
+
+[node name="Spikes24" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(1656, 620)
+
+[node name="Spikes17" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(1566, 618)
+
+[node name="Spikes25" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(1782, 617)
+
+[node name="Spikes26" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(1873, 619)
+
+[node name="Spikes27" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(1830, 617)
+
+[node name="Spikes28" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(1916, 620)
+
+[node name="Spikes29" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(2007, 622)
+
+[node name="Spikes30" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(1964, 620)
+
+[node name="Spikes31" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(2050, 623)
+
+[node name="Spikes32" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(2141, 625)
+
+[node name="Spikes33" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(2098, 623)
+
+[node name="Spikes34" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(2180, 621)
+
+[node name="Spikes35" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(2271, 623)
+
+[node name="Spikes36" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(2228, 621)
+
+[node name="Spikes37" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(2271, 620)
+
+[node name="Spikes38" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(2362, 622)
+
+[node name="Spikes39" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(2319, 620)
+
+[node name="Spikes2" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(1077, 619)
+
+[node name="Spikes4" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(1124, 618)
+
+[node name="Spikes5" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(885, 620)
+
+[node name="Spikes6" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(839, 620)
+
+[node name="Spikes13" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(797, 620)
+
+[node name="Spikes7" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(591, 620)
+
+[node name="Spikes8" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(638, 619)
+
+[node name="Spikes18" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(676, 619)
+
+[node name="Spikes19" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(723, 618)
+
+[node name="Spikes20" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(929, 621)
+
+[node name="Spikes21" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(976, 620)
+
+[node name="Spikes22" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(1149, 620)
+
+[node name="Spikes23" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(1196, 619)
+
+[node name="Spikes9" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(357, 619)
+
+[node name="Spikes10" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(404, 618)
+
+[node name="Spikes11" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(311, 621)
+
+[node name="Spikes12" parent="LevelObjects/Traps" instance=ExtResource("8_pyrdc")]
+position = Vector2(358, 620)
+
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("hearts")]
+unique_name_in_owner = true
+script = ExtResource("9_ibkl6")
+hearts = [NodePath("../UI/Health/HBoxContainer/heart"), NodePath("../UI/Health/HBoxContainer/heart2"), NodePath("../UI/Health/HBoxContainer/heart3")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Points Panel" type="Panel" parent="UI"]
+offset_left = 42.0
+offset_top = 33.0
+offset_right = 190.0
+offset_bottom = 87.0
+
+[node name="PointsLabel" type="Label" parent="UI/Points Panel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "Points: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Health" type="Panel" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -147.0
+offset_top = 31.0
+offset_right = -1.0
+offset_bottom = 84.0
+grow_horizontal = 0
+size_flags_horizontal = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/Health"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -20.0
+offset_right = 64.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="heart" type="TextureRect" parent="UI/Health/HBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("10_xupo1")
+expand_mode = 2
+
+[node name="heart2" type="TextureRect" parent="UI/Health/HBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("10_xupo1")
+expand_mode = 2
+
+[node name="heart3" type="TextureRect" parent="UI/Health/HBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("10_xupo1")
+expand_mode = 2
+
+[node name="pause" type="Node" parent="UI"]
+script = ExtResource("11_6qpc6")
+
+[node name="PausePanel" type="Panel" parent="UI/pause"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UI/pause/PausePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -188.0
+offset_top = -96.875
+offset_right = 188.0
+offset_bottom = -38.875
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "GAME PAUSED"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="UI/pause/PausePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -222.5
+offset_top = -33.0
+offset_right = 222.5
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 7
+
+[node name="MainMenu" type="Button" parent="UI/pause/PausePanel/Buttons"]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 27
+theme_override_styles/normal = SubResource("StyleBoxFlat_v6sju")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxLine_wtsr7")
+text = "Main Menu"
+
+[node name="Levels" type="Button" parent="UI/pause/PausePanel/Buttons"]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 27
+theme_override_styles/normal = SubResource("StyleBoxFlat_v6sju")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxLine_wtsr7")
+text = "Levels
+"
+
+[node name="Resume" type="Button" parent="UI/pause/PausePanel/Buttons"]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 27
+theme_override_styles/normal = SubResource("StyleBoxFlat_v6sju")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxLine_wtsr7")
+text = "Resume"
+
+[node name="finish" type="Node" parent="UI"]
+script = ExtResource("12_baxb8")
+
+[node name="FinishPanel" type="Panel" parent="UI/finish"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UI/finish/FinishPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -121.0
+offset_top = -59.0
+offset_right = 121.60864
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 55
+text = "WIN"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="UI/finish/FinishPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -113.0
+offset_top = 9.0
+offset_right = 113.0
+offset_bottom = 61.31482
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ToLevelsSelect" type="Button" parent="UI/finish/FinishPanel/Buttons"]
+process_mode = 3
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+icon = ExtResource("13_laxtk")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Leaderboard" type="Button" parent="UI/finish/FinishPanel/Buttons"]
+process_mode = 3
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+icon = ExtResource("14_yt734")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Restart" type="Button" parent="UI/finish/FinishPanel/Buttons"]
+process_mode = 3
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+icon = ExtResource("15_8ivbc")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="NextLevel" type="Button" parent="UI/finish/FinishPanel/Buttons"]
+process_mode = 3
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+icon = ExtResource("16_gnpbc")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="gameOver" type="Node" parent="UI"]
+script = ExtResource("17_rm2so")
+
+[node name="GameOverPanel" type="Panel" parent="UI/gameOver"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UI/gameOver/GameOverPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -188.0
+offset_top = -96.875
+offset_right = 188.0
+offset_bottom = -38.875
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="UI/gameOver/GameOverPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -222.5
+offset_top = -33.0
+offset_right = 222.5
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 7
+
+[node name="MainMenu" type="Button" parent="UI/gameOver/GameOverPanel/Buttons"]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 27
+theme_override_styles/normal = SubResource("StyleBoxFlat_v6sju")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxLine_wtsr7")
+text = "Main Menu"
+
+[node name="Levels" type="Button" parent="UI/gameOver/GameOverPanel/Buttons"]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 27
+theme_override_styles/normal = SubResource("StyleBoxFlat_v6sju")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxLine_wtsr7")
+text = "Levels
+"
+
+[node name="Restart" type="Button" parent="UI/gameOver/GameOverPanel/Buttons"]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 27
+theme_override_styles/normal = SubResource("StyleBoxFlat_v6sju")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxLine_wtsr7")
+text = "Restart"
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MobileUI" type="CanvasLayer" parent="Control"]
+
+[node name="Left" type="TouchScreenButton" parent="Control/MobileUI"]
+texture_filter = 1
+position = Vector2(95, 471)
+scale = Vector2(5.5714283, 5.5714293)
+texture_normal = ExtResource("18_w0dcc")
+action = "ui_left"
+metadata/_edit_use_anchors_ = true
+
+[node name="Right" type="TouchScreenButton" parent="Control/MobileUI"]
+texture_filter = 1
+position = Vector2(276.99997, 470.00003)
+scale = Vector2(5.6666646, 5.666666)
+texture_normal = ExtResource("19_oqm0u")
+action = "ui_right"
+metadata/_edit_use_anchors_ = true
+
+[node name="Jump" type="TouchScreenButton" parent="Control/MobileUI"]
+texture_filter = 1
+position = Vector2(889, 470.99997)
+scale = Vector2(5.2857146, 5.2857146)
+texture_normal = ExtResource("20_4wynl")
+action = "jump"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes3" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes14" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes15" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes16" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes24" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes17" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes25" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes26" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes27" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes28" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes29" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes30" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes31" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes32" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes33" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes34" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes35" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes36" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes37" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes38" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes39" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes2" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes4" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes5" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes6" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes13" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes7" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes8" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes18" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes19" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes20" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes21" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes22" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes23" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes9" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes10" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes11" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="body_entered" from="LevelObjects/Traps/Spikes12" to="LevelObjects/Traps" method="_on_spikes_body_entered"]
+[connection signal="pressed" from="UI/pause/PausePanel/Buttons/MainMenu" to="UI/pause" method="_on_main_menu_pressed"]
+[connection signal="pressed" from="UI/pause/PausePanel/Buttons/Levels" to="UI/pause" method="_on_levels_pressed"]
+[connection signal="pressed" from="UI/pause/PausePanel/Buttons/Resume" to="UI/pause" method="_on_resume_pressed"]
+[connection signal="pressed" from="UI/finish/FinishPanel/Buttons/ToLevelsSelect" to="UI/finish" method="_on_to_levels_select_pressed"]
+[connection signal="pressed" from="UI/finish/FinishPanel/Buttons/Leaderboard" to="UI/finish" method="_on_leaderboard_pressed"]
+[connection signal="pressed" from="UI/finish/FinishPanel/Buttons/Restart" to="UI/finish" method="_on_restart_pressed"]
+[connection signal="pressed" from="UI/finish/FinishPanel/Buttons/NextLevel" to="UI/finish" method="_on_next_level_pressed"]
+[connection signal="pressed" from="UI/gameOver/GameOverPanel/Buttons/MainMenu" to="UI/gameOver" method="_on_main_menu_pressed"]
+[connection signal="pressed" from="UI/gameOver/GameOverPanel/Buttons/Levels" to="UI/gameOver" method="_on_levels_pressed"]
+[connection signal="pressed" from="UI/gameOver/GameOverPanel/Buttons/Restart" to="UI/gameOver" method="_on_restart_pressed"]

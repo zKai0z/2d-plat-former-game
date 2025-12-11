@@ -1,0 +1,302 @@
+[gd_scene load_steps=8 format=3 uid="uid://d4lhgtgn4xtan"]
+
+[ext_resource type="Script" uid="uid://djo8wdwyjhaas" path="res://scenes/screens/settings.gd" id="1_a6gug"]
+[ext_resource type="Texture2D" uid="uid://lurxg0ytqkvo" path="res://Background/Pink.png" id="1_emdcu"]
+[ext_resource type="Texture2D" uid="uid://be07ijpjxm4ck" path="res://Background/Yellow.png" id="2_gjb54"]
+[ext_resource type="Texture2D" uid="uid://b8awgwfnwypay" path="res://Background/Gray.png" id="4_a6gug"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_a6gug"]
+font_size = 50
+
+[sub_resource type="FontVariation" id="FontVariation_3otaf"]
+
+[sub_resource type="Theme" id="Theme_ap0kp"]
+default_font = SubResource("FontVariation_3otaf")
+
+[node name="Settings" type="Node"]
+script = ExtResource("1_a6gug")
+
+[node name="AddPlayerPanel" type="Panel" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="AddPlayerPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_gjb54")
+stretch_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AddPlayerPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -218.5
+offset_top = -117.375
+offset_right = 218.5
+offset_bottom = 73.375
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="AddPlayerPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Register"
+label_settings = SubResource("LabelSettings_a6gug")
+horizontal_alignment = 1
+
+[node name="NameInput" type="LineEdit" parent="AddPlayerPanel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 40
+placeholder_text = "Enter your name"
+alignment = 1
+max_length = 12
+
+[node name="PasswordInput" type="LineEdit" parent="AddPlayerPanel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+placeholder_text = "Enter your password"
+alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="AddPlayerPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -105.5
+offset_top = 112.5
+offset_right = 105.5
+offset_bottom = 162.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="Back" type="Button" parent="AddPlayerPanel/Buttons"]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Back"
+icon_alignment = 1
+expand_icon = true
+
+[node name="Save" type="Button" parent="AddPlayerPanel/Buttons"]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Add"
+icon_alignment = 1
+expand_icon = true
+
+[node name="LoginPanel" type="Panel" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="LoginPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_emdcu")
+stretch_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LoginPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -218.5
+offset_top = -117.375
+offset_right = 218.5
+offset_bottom = 73.375
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="LoginPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Player Name"
+label_settings = SubResource("LabelSettings_a6gug")
+horizontal_alignment = 1
+
+[node name="LoginName" type="LineEdit" parent="LoginPanel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 40
+placeholder_text = "Enter your name"
+alignment = 1
+max_length = 12
+
+[node name="LoginPassword" type="LineEdit" parent="LoginPanel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+placeholder_text = "Enter your password"
+alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="LoginPanel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -131.25
+offset_top = -208.0
+offset_right = 131.25
+offset_bottom = -151.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 3
+
+[node name="Back" type="Button" parent="LoginPanel/Buttons"]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Back"
+icon_alignment = 1
+expand_icon = true
+
+[node name="Register" type="Button" parent="LoginPanel/Buttons"]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Register
+"
+icon_alignment = 1
+expand_icon = true
+
+[node name="Login" type="Button" parent="LoginPanel/Buttons"]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Login
+"
+icon_alignment = 1
+expand_icon = true
+
+[node name="PlayerInterfacePanel" type="Panel" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="PlayerInterfacePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_a6gug")
+stretch_mode = 1
+
+[node name="Panel" type="Panel" parent="PlayerInterfacePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -236.0
+offset_top = -116.0
+offset_right = 233.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerInterfacePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -222.0
+offset_top = -79.25
+offset_right = 222.0
+offset_bottom = 79.25
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ap0kp")
+
+[node name="DisplayName" type="Label" parent="PlayerInterfacePanel/VBoxContainer"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Name:"
+horizontal_alignment = 1
+
+[node name="DisplayPoints" type="Label" parent="PlayerInterfacePanel/VBoxContainer"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Points:"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="PlayerInterfacePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = 112.5
+offset_right = 133.0
+offset_bottom = 165.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="Back" type="Button" parent="PlayerInterfacePanel/Buttons"]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Back"
+icon_alignment = 1
+expand_icon = true
+
+[node name="Logout" type="Button" parent="PlayerInterfacePanel/Buttons"]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Logout"
+expand_icon = true
+
+[connection signal="pressed" from="AddPlayerPanel/Buttons/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="AddPlayerPanel/Buttons/Save" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="LoginPanel/Buttons/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="LoginPanel/Buttons/Register" to="." method="_on_register_pressed"]
+[connection signal="pressed" from="LoginPanel/Buttons/Login" to="." method="_on_login_pressed"]
+[connection signal="pressed" from="PlayerInterfacePanel/Buttons/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="PlayerInterfacePanel/Buttons/Logout" to="." method="_on_logout_pressed"]

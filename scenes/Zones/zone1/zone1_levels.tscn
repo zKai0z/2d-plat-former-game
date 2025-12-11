@@ -1,0 +1,96 @@
+[gd_scene load_steps=7 format=3 uid="uid://bjmpx2t33wh8"]
+
+[ext_resource type="Script" uid="uid://cgsq16pqt4rdn" path="res://scenes/Zones/zone1/zone_1_levels.gd" id="1_4aehg"]
+[ext_resource type="Texture2D" uid="uid://c261ncl814dwm" path="res://Background/Green.png" id="2_ktj21"]
+[ext_resource type="Texture2D" uid="uid://bqvwyylgicwi2" path="res://Menu/Levels/01.png" id="3_lev2p"]
+[ext_resource type="Texture2D" uid="uid://cax58vuyjrnlk" path="res://Menu/Levels/02.png" id="4_ss66s"]
+[ext_resource type="Texture2D" uid="uid://cqh81rxxw2rdi" path="res://Menu/Levels/03.png" id="5_p4je2"]
+[ext_resource type="Texture2D" uid="uid://c8y3h6knt30gk" path="res://Menu/Buttons/Back.png" id="6_l1382"]
+
+[node name="Zone1Levels" type="Node"]
+script = ExtResource("1_4aehg")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ktj21")
+stretch_mode = 1
+
+[node name="Levels" type="Node" parent="."]
+
+[node name="level1" type="Button" parent="Levels"]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -177.0
+offset_top = -43.0
+offset_right = -80.880005
+offset_bottom = 46.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+icon = ExtResource("3_lev2p")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="level2" type="Button" parent="Levels"]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -55.0
+offset_top = -43.0
+offset_right = 41.119995
+offset_bottom = 46.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+icon = ExtResource("4_ss66s")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="level3" type="Button" parent="Levels"]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 74.0
+offset_top = -43.0
+offset_right = 170.12
+offset_bottom = 46.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+icon = ExtResource("5_p4je2")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Back" type="Button" parent="."]
+texture_filter = 1
+offset_left = 521.0
+offset_top = 440.0
+offset_right = 624.0
+offset_bottom = 543.0
+icon = ExtResource("6_l1382")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[connection signal="pressed" from="Levels/level1" to="." method="_on_level_1_pressed"]
+[connection signal="pressed" from="Levels/level2" to="." method="_on_level_2_pressed"]
+[connection signal="pressed" from="Levels/level3" to="." method="_on_level_3_pressed"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

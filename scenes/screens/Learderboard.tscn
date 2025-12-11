@@ -1,0 +1,79 @@
+[gd_scene load_steps=5 format=3 uid="uid://c80ho1u30qj8t"]
+
+[ext_resource type="Script" uid="uid://cissyscdbb3o" path="res://scenes/screens/learderboard.gd" id="1_4bxon"]
+[ext_resource type="Texture2D" uid="uid://bu311yh2fylc5" path="res://Background/Purple.png" id="2_kqa3x"]
+[ext_resource type="Texture2D" uid="uid://c8y3h6knt30gk" path="res://Menu/Buttons/Back.png" id="3_5fn2l"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4bxon"]
+font_size = 45
+
+[node name="Leaderboard" type="Node"]
+script = ExtResource("1_4bxon")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_kqa3x")
+stretch_mode = 1
+
+[node name="RanksPanel" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 213.0
+offset_top = 98.0
+offset_right = -220.77777
+offset_bottom = -146.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="RanksPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -277.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Best Players"
+label_settings = SubResource("LabelSettings_4bxon")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayersList" type="VBoxContainer" parent="RanksPanel"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -271.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Back" type="Button" parent="."]
+texture_filter = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -49.75
+offset_top = -131.5
+offset_right = 49.75
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 6
+size_flags_vertical = 6
+icon = ExtResource("3_5fn2l")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

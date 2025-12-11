@@ -1,0 +1,50 @@
+[gd_scene load_steps=3 format=3 uid="uid://h67mi5lx0jys"]
+
+[ext_resource type="Texture2D" uid="uid://ddp1yr013o0l6" path="res://Menu/Buttons/Play.png" id="1_sn58b"]
+[ext_resource type="Texture2D" uid="uid://de1056inpx1cl" path="res://Menu/Buttons/Up.png" id="2_b2p4n"]
+
+[node name="MobileUI" type="CanvasLayer"]
+
+[node name="Left" type="TextureButton" parent="."]
+texture_filter = 1
+anchors_preset = -1
+anchor_left = 0.446
+anchor_top = 1.1110001
+anchor_right = 0.446
+anchor_bottom = 1.1110001
+offset_left = -371.792
+offset_top = -244.92804
+offset_right = -259.76422
+offset_bottom = -135.92804
+grow_vertical = 2
+texture_normal = ExtResource("1_sn58b")
+stretch_mode = 0
+flip_h = true
+metadata/_edit_use_anchors_ = true
+
+[node name="Right" type="TextureButton" parent="."]
+texture_filter = 1
+offset_left = 310.0
+offset_top = 475.5
+offset_right = 417.0
+offset_bottom = 582.5
+texture_normal = ExtResource("1_sn58b")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="Jump" type="TextureButton" parent="."]
+texture_filter = 1
+offset_left = 881.0
+offset_top = 475.5
+offset_right = 991.0
+offset_bottom = 585.5
+texture_normal = ExtResource("2_b2p4n")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[connection signal="button_down" from="Left" to="." method="_on_left_button_down"]
+[connection signal="button_up" from="Left" to="." method="_on_left_button_up"]
+[connection signal="button_down" from="Right" to="." method="_on_right_button_down"]
+[connection signal="button_up" from="Right" to="." method="_on_right_button_up"]
+[connection signal="button_down" from="Jump" to="." method="_on_jump_button_down"]
+[connection signal="button_up" from="Jump" to="." method="_on_jump_button_up"]

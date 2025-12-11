@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://cliy3a18or66d"]
+
+[ext_resource type="Texture2D" uid="uid://cvxb1ibpqxu1u" path="res://Traps/Spikes/Idle.png" id="1_10x8l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_asdda"]
+size = Vector2(45.5, 19)
+
+[node name="Spikes" type="Area2D"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+texture_filter = 1
+offset_left = -18.0
+offset_top = -42.0
+offset_right = 30.0
+offset_bottom = 6.0
+size_flags_horizontal = 4
+texture = ExtResource("1_10x8l")
+expand_mode = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(5, -3)
+shape = SubResource("RectangleShape2D_asdda")

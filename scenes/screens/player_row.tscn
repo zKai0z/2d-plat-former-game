@@ -1,0 +1,60 @@
+[gd_scene load_steps=2 format=3 uid="uid://cvfffoco3ra4a"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4c6uw"]
+font_size = 25
+
+[node name="PlayerRow" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 298.0
+offset_top = 335.0
+offset_right = -258.0
+offset_bottom = -245.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="PlayerRow" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -294.0
+offset_top = -71.0
+offset_right = 294.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Rank" type="Label" parent="PlayerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+text = "Rank"
+label_settings = SubResource("LabelSettings_4c6uw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Name" type="Label" parent="PlayerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+text = "Name"
+label_settings = SubResource("LabelSettings_4c6uw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Points" type="Label" parent="PlayerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+text = "Points"
+label_settings = SubResource("LabelSettings_4c6uw")
+horizontal_alignment = 1
+vertical_alignment = 1
